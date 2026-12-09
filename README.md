@@ -126,6 +126,14 @@ Models were evaluated using:
 - Add customer churn visualizations.
 - Deploy the API to a cloud platform.
 
+## API Testing
+
+The FastAPI application provides a REST API endpoint for customer churn prediction.
+
+### Swagger API Documentation
+
+![API Prediction Screenshot](screenshots/api_prediction.png)
+
 ## Author
 
 Vijay Raju Pokala
