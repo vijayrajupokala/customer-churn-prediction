@@ -1,8 +1,18 @@
 
+from pathlib import Path
+
 from fastapi import FastAPI
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 from src.predict import predict_churn
+
+
+# Project directory
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+APP_DIR = Path(__file__).resolve().parent
+
 
 # Create FastAPI application
 app = FastAPI(
@@ -12,7 +22,15 @@ app = FastAPI(
 )
 
 
-# Define customer information
+# Serve machine learning evaluation graphs
+app.mount(
+    "/results",
+    StaticFiles(directory=str(PROJECT_ROOT / "results")),
+    name="results"
+)
+
+
+# Customer input data
 class CustomerData(BaseModel):
     gender: str
     SeniorCitizen: int
@@ -35,17 +53,20 @@ class CustomerData(BaseModel):
     TotalCharges: float
 
 
-# Home API endpoint
+# Home page - Prediction website
 @app.get("/")
 def home():
-    return {
-        "message": "Customer Churn Prediction API is running!"
-    }
+    return FileResponse(APP_DIR / "index.html")
 
 
-# Customer churn prediction endpoint
+# Model evaluation dashboard
+@app.get("/dashboard")
+def dashboard():
+    return FileResponse(APP_DIR / "dashboard.html")
+
+
+# Customer churn prediction API
 @app.post("/predict")
 def predict(data: CustomerData):
     customer = data.model_dump()
-    result = predict_churn(customer)
-    return result
+    return predict_churn(customer)

@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Model Evaluation Dashboard</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background: #f4f6fb;
+        color: #222;
+        padding: 25px;
+      }
+
+      .container {
+        max-width: 1200px;
+        margin: auto;
+      }
+
+      header {
+        margin-bottom: 25px;
+      }
+
+      h1 {
+        color: #172554;
+        margin-bottom: 10px;
+      }
+
+      header p {
+        color: #64748b;
+      }
+
+      .back {
+        display: inline-block;
+        margin-top: 15px;
+        color: #2563eb;
+        text-decoration: none;
+      }
+
+      .metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 15px;
+        margin-bottom: 30px;
+      }
+
+      .metric {
+        background: white;
+        padding: 20px;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px #0000000d;
+      }
+
+      .metric h3 {
+        color: #64748b;
+        font-size: 14px;
+        margin-bottom: 10px;
+      }
+
+      .metric p {
+        color: #172554;
+        font-size: 25px;
+        font-weight: bold;
+      }
+
+      h2 {
+        margin: 25px 0 15px;
+        color: #172554;
+      }
+
+      .charts {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 20px;
+      }
+
+      .chart {
+        background: white;
+        padding: 15px;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px #0000000d;
+      }
+
+      .chart h3 {
+        margin-bottom: 12px;
+        font-size: 16px;
+      }
+
+      .chart img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+
+      footer {
+        text-align: center;
+        color: #64748b;
+        margin-top: 35px;
+        padding: 15px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <header>
+        <h1>Customer Churn Prediction</h1>
+        <p>Machine Learning Model Evaluation Dashboard</p>
+        <a class="back" href="/">← Back to Prediction</a>
+      </header>
+
+      <h2>Model Performance Summary</h2>
+
+      <div class="metrics">
+        <div class="metric">
+          <h3>Best Model</h3>
+          <p>Logistic Regression</p>
+        </div>
+
+        <div class="metric">
+          <h3>Accuracy</h3>
+          <p>80.55%</p>
+        </div>
+
+        <div class="metric">
+          <h3>Precision</h3>
+          <p>65.72%</p>
+        </div>
+
+        <div class="metric">
+          <h3>Recall</h3>
+          <p>55.88%</p>
+        </div>
+
+        <div class="metric">
+          <h3>F1 Score</h3>
+          <p>60.40%</p>
+        </div>
+
+        <div class="metric">
+          <h3>ROC AUC</h3>
+          <p>84.19%</p>
+        </div>
+      </div>
+
+      <h2>Model Comparison</h2>
+
+      <div class="charts">
+        <div class="chart">
+          <h3>Accuracy Comparison</h3>
+          <img
+            src="/results/accuracy_comparison.png"
+            alt="Accuracy comparison"
+          />
+        </div>
+
+        <div class="chart">
+          <h3>Performance Metrics Comparison</h3>
+          <img
+            src="/results/metrics_comparison.png"
+            alt="Performance metrics"
+          />
+        </div>
+      </div>
+
+      <h2>Model Evaluation Graphs</h2>
+
+      <div class="charts">
+        <div class="chart">
+          <h3>Logistic Regression - Confusion Matrix</h3>
+          <img
+            src="/results/confusion_matrix_logistic_regression.png"
+            alt="Logistic regression confusion matrix"
+          />
+        </div>
+
+        <div class="chart">
+          <h3>Decision Tree - Confusion Matrix</h3>
+          <img
+            src="/results/confusion_matrix_decision_tree.png"
+            alt="Decision tree confusion matrix"
+          />
+        </div>
+
+        <div class="chart">
+          <h3>Random Forest - Confusion Matrix</h3>
+          <img
+            src="/results/confusion_matrix_random_forest.png"
+            alt="Random forest confusion matrix"
+          />
+        </div>
+
+        <div class="chart">
+          <h3>ROC Curve</h3>
+          <img src="/results/roc_curve.png" alt="ROC curve" />
+        </div>
+
+        <div class="chart">
+          <h3>Precision-Recall Curve</h3>
+          <img
+            src="/results/precision_recall_curve.png"
+            alt="Precision recall curve"
+          />
+        </div>
+      </div>
+
+      <footer>Customer Churn Prediction | Machine Learning Project</footer>
+    </div>
+  </body>
+</html>

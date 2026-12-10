@@ -449,3 +449,5 @@ print("\nAll graphs saved inside:")
 print("results/")
 
 print("\nProject evaluation completed successfully!")
+# Display all generated graphs
+plt.show()
